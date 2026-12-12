@@ -1,0 +1,100 @@
+package br.com.agenda.contact_manager.service;
+
+import br.com.agenda.contact_manager.exception.ContactNotFoundException;
+import br.com.agenda.contact_manager.repository.ContactRepository;
+import jakarta.persistence.EntityNotFoundException;
+import jakarta.validation.constraints.Email;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import br.com.agenda.contact_manager.model.Contact;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.NoSuchElementException;
+
+@Service
+public class ContactService {
+
+
+
+    private  final ContactRepository contactRepository;
+    public ContactService(ContactRepository contactRepository) {
+        this.contactRepository = contactRepository;
+    }
+
+
+     // salva no banco de dados
+
+    @Transactional
+    public Contact salvar(Contact contact) {
+
+        if (contact.getName() == null || contact.getName().isBlank()) {
+            throw new IllegalArgumentException("O nome é obrigatório");
+        }
+
+        if (contact.getPhone1()== null || contact.getPhone1().isBlank()){
+            throw new IllegalArgumentException("O telefone principal é obrigatório");
+        }
+        // Verificar email duplicado
+        if (contact.getEmail() != null && !contact.getEmail().isBlank()) {
+
+            if (contactRepository.existsByEmailIgnoreCase(contact.getEmail())) {
+                throw new IllegalArgumentException("Este e-mail já está em uso.");
+            }
+        }
+        return contactRepository.save(contact);
+
+    }
+
+    // Listar contatos
+
+    @Transactional(readOnly = true)
+    public List<Contact> listarTodosContatos(){
+        return contactRepository.findAll();
+    }
+
+    // Busca por ID
+    public Contact findById(Long id){
+        return contactRepository.findById(id)
+                .orElseThrow(()-> new ContactNotFoundException("Contato não encontrado com id: " + id));
+    }
+
+    // Excluir contato
+
+    @Transactional
+    public void excluir(Long id) {
+
+        if (!contactRepository.existsById(id)) {
+            throw new EntityNotFoundException(
+                    "Contato não encontrado com ID: " + id
+            );
+        }
+
+        contactRepository.deleteById(id);
+    }
+
+    // pesquisa contato por nome
+    @Transactional
+    public List<Contact> searchByName(String name){
+        if (name == null || name.isBlank()){
+            return contactRepository.findAll();
+        }
+        return  contactRepository.findByNameContainingIgnoreCase(name.trim());
+    }
+
+    // atualizar contato
+
+    @Transactional
+    public  Contact atulizarContato(Long id, Contact dadosAtualizado){
+        Contact contatoExistente = contactRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Contato não encontrado:" + id));
+
+        contatoExistente.setName(dadosAtualizado.getName());
+        contatoExistente.setPhone1(dadosAtualizado.getPhone1());
+        contatoExistente.setPhone2(dadosAtualizado.getPhone2());
+        contatoExistente.setEmail(dadosAtualizado.getEmail());
+
+        return contactRepository.save(contatoExistente);
+    }
+
+}
