@@ -36,8 +36,9 @@ public class Contact {
     }
 
 
-    @Column(name = "excluido_em")
-    private LocalDateTime excluidoEm;
+    @Column(name = "editado_em")
+    private LocalDateTime editadoEm;
+
 
 
 
@@ -92,6 +93,13 @@ public class Contact {
 
     public void setCriadoEm(LocalDateTime criadoEm) {
         this.criadoEm = criadoEm;
+    }
+
+
+    public LocalDateTime getEditadoEm() {return editadoEm; }
+
+    public void setEditadoEm(LocalDateTime editadoEm) {
+        this.editadoEm = editadoEm;
     }
 
 

@@ -55,7 +55,7 @@ public class ContactController {
             @PathVariable Long id,
             @RequestBody Contact dadosAtualizados) {
 
-        Contact atualizado = contactService.atulizarContato(id, dadosAtualizados);
+        Contact atualizado = contactService.atualizarContato(id, dadosAtualizados);
 
         return ResponseEntity.ok(atualizado);
     }

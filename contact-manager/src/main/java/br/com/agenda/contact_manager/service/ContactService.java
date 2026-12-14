@@ -3,14 +3,14 @@ package br.com.agenda.contact_manager.service;
 import br.com.agenda.contact_manager.exception.ContactNotFoundException;
 import br.com.agenda.contact_manager.repository.ContactRepository;
 import jakarta.persistence.EntityNotFoundException;
-import jakarta.validation.constraints.Email;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import br.com.agenda.contact_manager.model.Contact;
 
+
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.NoSuchElementException;
+
 
 @Service
 public class ContactService {
@@ -85,7 +85,7 @@ public class ContactService {
     // atualizar contato
 
     @Transactional
-    public  Contact atulizarContato(Long id, Contact dadosAtualizado){
+    public  Contact atualizarContato(Long id, Contact dadosAtualizado){
         Contact contatoExistente = contactRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Contato não encontrado:" + id));
 
@@ -93,6 +93,8 @@ public class ContactService {
         contatoExistente.setPhone1(dadosAtualizado.getPhone1());
         contatoExistente.setPhone2(dadosAtualizado.getPhone2());
         contatoExistente.setEmail(dadosAtualizado.getEmail());
+        contatoExistente.setEditadoEm(LocalDateTime.now());
+
 
         return contactRepository.save(contatoExistente);
     }
