@@ -96,7 +96,20 @@ public class ContactService {
         contatoExistente.setEmail(dadosAtualizado.getEmail());
         contatoExistente.setEditadoEm(LocalDateTime.now());
 
+        if (contatoExistente.getName() == null || contatoExistente.getName().isBlank()) {
+            throw new ContactNotFoundException("O nome é obrigatório");
+        }
 
+        if (contatoExistente.getPhone1()== null || contatoExistente.getPhone1().isBlank()){
+            throw new ContactNotFoundException("O telefone principal é obrigatório");
+        }
+        // Verificar email duplicado
+        if (contatoExistente.getEmail() != null && !contatoExistente.getEmail().isBlank()) {
+
+            if (contactRepository.existsByEmailIgnoreCase(contatoExistente.getEmail())) {
+                throw new ContactNotFoundException("Este e-mail já está em uso.");
+            }
+        }
         return contactRepository.save(contatoExistente);
     }
 
