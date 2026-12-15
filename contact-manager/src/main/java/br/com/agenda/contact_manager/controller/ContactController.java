@@ -16,16 +16,16 @@ import java.time.LocalDateTime;
 public class ContactController {
 
     private final ContactService contactService;
-    private final ContactRepository contactRepository;
+
 
     public ContactController(ContactService contactService, ContactRepository contactRepository) {
         this.contactService = contactService;
-        this.contactRepository = contactRepository;
+
     }
 
     @PostMapping
     public ResponseEntity<Contact> cadastrar(@RequestBody Contact contato) {
-        Contact novoContato = contactRepository.save(contato);
+        Contact novoContato = contactService.salvar(contato);
         return ResponseEntity.status(HttpStatus.CREATED).body(novoContato);
     }
     @GetMapping

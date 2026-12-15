@@ -1,6 +1,7 @@
 package br.com.agenda.contact_manager.service;
 
 import br.com.agenda.contact_manager.DTO.RelatorioFiltro;
+import br.com.agenda.contact_manager.exception.ContactNotFoundException;
 import br.com.agenda.contact_manager.model.Contact;
 import br.com.agenda.contact_manager.repository.ContactRepository;
 import br.com.agenda.contact_manager.specification.RelatorioSpecification;
@@ -109,7 +110,7 @@ public class RelatorioService {
             return out.toByteArray();
 
         } catch (Exception e) {
-            throw new RuntimeException("Erro ao gerar PDF de contatos", e);
+            throw new ContactNotFoundException("Erro ao gerar PDF de contatos" + e);
         }
     }
 

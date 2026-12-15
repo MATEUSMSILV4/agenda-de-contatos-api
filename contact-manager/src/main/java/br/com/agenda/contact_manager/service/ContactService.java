@@ -2,12 +2,11 @@ package br.com.agenda.contact_manager.service;
 
 import br.com.agenda.contact_manager.exception.ContactNotFoundException;
 import br.com.agenda.contact_manager.repository.ContactRepository;
-import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import br.com.agenda.contact_manager.model.Contact;
 
-
+import javax.naming.Name;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -65,7 +64,7 @@ public class ContactService {
     public void excluir(Long id) {
 
         if (!contactRepository.existsById(id)) {
-            throw new EntityNotFoundException(
+            throw new ContactNotFoundException(
                     "Contato não encontrado com ID: " + id
             );
         }
@@ -87,8 +86,10 @@ public class ContactService {
     @Transactional
     public  Contact atualizarContato(Long id, Contact dadosAtualizado){
         Contact contatoExistente = contactRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Contato não encontrado:" + id));
+                .orElseThrow(() -> new ContactNotFoundException("Contato não encontrado:" + id));
 
+
+        contatoExistente.setName(dadosAtualizado.getName());contatoExistente.setPhone1(dadosAtualizado.getPhone1());
         contatoExistente.setName(dadosAtualizado.getName());
         contatoExistente.setPhone1(dadosAtualizado.getPhone1());
         contatoExistente.setPhone2(dadosAtualizado.getPhone2());

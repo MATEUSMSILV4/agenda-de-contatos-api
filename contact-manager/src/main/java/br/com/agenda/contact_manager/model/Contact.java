@@ -3,6 +3,8 @@ package br.com.agenda.contact_manager.model;
 
 import jakarta.persistence.*;
 import jakarta.persistence.Column;
+import jakarta.validation.constraints.Pattern;
+
 import java.time.LocalDateTime;
 
 @Entity
