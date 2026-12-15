@@ -28,17 +28,17 @@ public class ContactService {
     public Contact salvar(Contact contact) {
 
         if (contact.getName() == null || contact.getName().isBlank()) {
-            throw new IllegalArgumentException("O nome é obrigatório");
+            throw new ContactNotFoundException("O nome é obrigatório");
         }
 
         if (contact.getPhone1()== null || contact.getPhone1().isBlank()){
-            throw new IllegalArgumentException("O telefone principal é obrigatório");
+            throw new ContactNotFoundException("O telefone principal é obrigatório");
         }
         // Verificar email duplicado
         if (contact.getEmail() != null && !contact.getEmail().isBlank()) {
 
             if (contactRepository.existsByEmailIgnoreCase(contact.getEmail())) {
-                throw new IllegalArgumentException("Este e-mail já está em uso.");
+                throw new ContactNotFoundException("Este e-mail já está em uso.");
             }
         }
         return contactRepository.save(contact);
@@ -103,13 +103,8 @@ public class ContactService {
         if (contatoExistente.getPhone1()== null || contatoExistente.getPhone1().isBlank()){
             throw new ContactNotFoundException("O telefone principal é obrigatório");
         }
-        // Verificar email duplicado
-        if (contatoExistente.getEmail() != null && !contatoExistente.getEmail().isBlank()) {
 
-            if (contactRepository.existsByEmailIgnoreCase(contatoExistente.getEmail())) {
-                throw new ContactNotFoundException("Este e-mail já está em uso.");
-            }
-        }
+
         return contactRepository.save(contatoExistente);
     }
 

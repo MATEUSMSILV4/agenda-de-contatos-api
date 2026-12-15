@@ -1,15 +1,12 @@
 package br.com.agenda.contact_manager.controller;
 import br.com.agenda.contact_manager.model.Contact;
-import br.com.agenda.contact_manager.repository.ContactRepository;
 import br.com.agenda.contact_manager.service.ContactService;
-import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.time.LocalDateTime;
+
 
 @RestController
 @RequestMapping("/contatos")
@@ -18,7 +15,7 @@ public class ContactController {
     private final ContactService contactService;
 
 
-    public ContactController(ContactService contactService, ContactRepository contactRepository) {
+    public ContactController(ContactService contactService ) {
         this.contactService = contactService;
 
     }
