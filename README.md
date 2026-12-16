@@ -12,18 +12,17 @@ Aplicação em **Java + Spring Boot** para gerenciamento de contatos, com **API 
 ## 📑 Sumário
 
 1. [Visão geral](#-visão-geral)
-2. [Telas do sistema](#-telas-do-sistema)
-3. [Funcionalidades](#-funcionalidades)
-4. [Tecnologias](#-tecnologias)
-5. [Arquitetura](#-arquitetura)
-6. [Modelo de dados](#-modelo-de-dados)
-7. [Endpoints da API](#-endpoints-da-api)
-8. [Rotas da interface web](#-rotas-da-interface-web)
-9. [Como executar](#-como-executar)
-10. [Histórico de alterações](#-histórico-de-alterações)
-11. [Testes da API](#-testes-da-api)
-12. [Próximos passos](#-próximos-passos)
-13. [Autor](#-autor)
+2. [Funcionalidades](#-funcionalidades)
+3. [Tecnologias](#-tecnologias)
+4. [Arquitetura](#-arquitetura)
+5. [Modelo de dados](#-modelo-de-dados)
+6. [Endpoints da API](#-endpoints-da-api)
+7. [Rotas da interface web](#-rotas-da-interface-web)
+8. [Como executar](#-como-executar)
+9. [Histórico de alterações](#-histórico-de-alterações)
+10. [Testes da API](#-testes-da-api)
+11. [Próximos passos](#-próximos-passos)
+12. [Autor](#-autor)
 
 ---
 
