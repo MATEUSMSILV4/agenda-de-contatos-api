@@ -4,7 +4,10 @@ import java.time.LocalDate;
 
 public record RelatorioFiltro(
         LocalDate dataInicio,
-        LocalDate dataFim
+        LocalDate dataFim,
+        boolean favoritados
+
+
 
 ) {
 }

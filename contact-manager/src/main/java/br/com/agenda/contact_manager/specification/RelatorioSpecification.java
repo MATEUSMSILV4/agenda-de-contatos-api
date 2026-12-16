@@ -36,6 +36,11 @@ public class RelatorioSpecification {
                 );
             }
 
+            if (filtro.favoritados()) {
+                predicates.add(cb.isTrue(root.get("favorito")));
+            }
+
+
             return cb.and(predicates.toArray(new Predicate[0]));
         };
     }

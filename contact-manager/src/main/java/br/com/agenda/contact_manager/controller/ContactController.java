@@ -1,6 +1,7 @@
 package br.com.agenda.contact_manager.controller;
 import br.com.agenda.contact_manager.model.Contact;
 import br.com.agenda.contact_manager.service.ContactService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,16 +16,17 @@ public class ContactController {
     private final ContactService contactService;
 
 
-    public ContactController(ContactService contactService ) {
+    public ContactController(ContactService contactService) {
         this.contactService = contactService;
 
     }
 
     @PostMapping
-    public ResponseEntity<Contact> cadastrar(@RequestBody Contact contato) {
+    public ResponseEntity<Contact> cadastrar(@Valid @RequestBody Contact contato) {
         Contact novoContato = contactService.salvar(contato);
         return ResponseEntity.status(HttpStatus.CREATED).body(novoContato);
     }
+
     @GetMapping
     public ResponseEntity<List<Contact>> listarContatos() {
         List<Contact> contacts = contactService.listarTodosContatos();
@@ -41,7 +43,7 @@ public class ContactController {
     }
 
     @GetMapping("/buscar")
-    public ResponseEntity<List<Contact>> buscarPorNome(@RequestParam String name){
+    public ResponseEntity<List<Contact>> buscarPorNome(@RequestParam String name) {
         List<Contact> contatos = contactService.searchByName(name);
         return ResponseEntity.ok(contatos);
     }
@@ -65,4 +67,27 @@ public class ContactController {
 
         return ResponseEntity.noContent().build();
     }
+
+    // Rotas da função de favoritar contatos
+
+    @PutMapping("/{id}/favorito")
+    public ResponseEntity<Contact> favoritar(@PathVariable Long id) {
+        return ResponseEntity.ok(contactService.definirContatoComoFavorito(id, true));
+    }
+
+
+    @DeleteMapping("/{id}/favorito")
+    public ResponseEntity<Contact> desfavoritar(@PathVariable Long id) {
+        return ResponseEntity.ok(contactService.definirContatoComoFavorito(id, false));
+    }
+
+
+    @GetMapping("/favoritos")
+    public List<Contact> listarFavoritos() {
+        return contactService.listarFavoritos();
+    }
+
 }
+
+
+

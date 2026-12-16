@@ -45,7 +45,7 @@ public class RelatorioService {
 
         StringBuilder csv = new StringBuilder();
 
-        csv.append("ID;Nome;Email;Telefone Principal;Telefone Secundario;Criado Em\r\n");
+        csv.append("ID;Nome;Email;Telefone Principal;Telefone Secundario;Favorito;Criado Em\r\n");
 
         for (Contact c : contacts) {
             csv.append(c.getId()).append(";");
@@ -53,8 +53,10 @@ public class RelatorioService {
             csv.append(escapar(c.getEmail())).append(";");
             csv.append(escapar(c.getPhone1())).append(";");
             csv.append(escapar(c.getPhone2())).append(";");
+            csv.append(c.isFavorito() ? "Sim" : "Não").append(";");
             csv.append(c.getCriadoEm() == null ? "" : c.getCriadoEm().toString())
                     .append("\r\n");
+
         }
 
         byte[] bom = {(byte) 0xEF, (byte) 0xBB, (byte) 0xBF};
@@ -85,7 +87,7 @@ public class RelatorioService {
             titulo.setSpacingAfter(20);
             document.add(titulo);
 
-            PdfPTable table = new PdfPTable(6);
+            PdfPTable table = new PdfPTable(7);
             table.setWidthPercentage(100);
 
             table.addCell("ID");
@@ -93,6 +95,7 @@ public class RelatorioService {
             table.addCell("Email");
             table.addCell("Telefone Principal");
             table.addCell("Telefone Secundario");
+            table.addCell("Favorito");
             table.addCell("Criado Em");
 
             for (Contact c : contacts) {
@@ -101,6 +104,7 @@ public class RelatorioService {
                 table.addCell(valorOuVazio(c.getEmail()));
                 table.addCell(valorOuVazio(c.getPhone1()));
                 table.addCell(valorOuVazio(c.getPhone2()));
+                table.addCell(c.isFavorito() ? "Sim" : "Não");
                 table.addCell(c.getCriadoEm() == null ? "" : c.getCriadoEm().toString());
             }
 

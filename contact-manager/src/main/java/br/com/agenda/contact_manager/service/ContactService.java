@@ -6,7 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import br.com.agenda.contact_manager.model.Contact;
 
-import javax.naming.Name;
+
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -89,12 +89,13 @@ public class ContactService {
                 .orElseThrow(() -> new ContactNotFoundException("Contato não encontrado:" + id));
 
 
-        contatoExistente.setName(dadosAtualizado.getName());contatoExistente.setPhone1(dadosAtualizado.getPhone1());
         contatoExistente.setName(dadosAtualizado.getName());
+        contatoExistente.setPhone1(dadosAtualizado.getPhone1());
         contatoExistente.setPhone1(dadosAtualizado.getPhone1());
         contatoExistente.setPhone2(dadosAtualizado.getPhone2());
         contatoExistente.setEmail(dadosAtualizado.getEmail());
         contatoExistente.setEditadoEm(LocalDateTime.now());
+
 
         if (contatoExistente.getName() == null || contatoExistente.getName().isBlank()) {
             throw new ContactNotFoundException("O nome é obrigatório");
@@ -107,5 +108,22 @@ public class ContactService {
 
         return contactRepository.save(contatoExistente);
     }
+
+    // Marca contatos como favorito
+
+    @Transactional
+    public Contact definirContatoComoFavorito( Long id,boolean favorito){
+        Contact contato   = contactRepository.findById(id)
+                .orElseThrow(()-> new ContactNotFoundException("não encontrado " + id));
+
+        contato.setFavorito(favorito);
+        return contato;
+    }
+
+    @Transactional(readOnly = true)
+    public List<Contact>listarFavoritos(){
+        return contactRepository.findByFavoritoTrue();
+    }
+
 
 }

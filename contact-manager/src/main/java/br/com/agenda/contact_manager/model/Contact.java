@@ -3,7 +3,9 @@ package br.com.agenda.contact_manager.model;
 
 import jakarta.persistence.*;
 import jakarta.persistence.Column;
-import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+
 
 import java.time.LocalDateTime;
 
@@ -15,17 +17,19 @@ public class Contact {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+
     @Column(name = "telefone1", nullable = false)
-    private String phone1;
+    @NotBlank private String phone1;
 
     @Column(name = "telefone2", nullable = true)
     private String phone2;
 
     @Column(nullable = true)
-    private String email;
+    @Email private String email;
+
 
     @Column(name = "nome")
-    private String name;
+    @NotBlank private String name;
 
     @Column(name = "criado_em", nullable = false, updatable = false)
     private LocalDateTime criadoEm;
@@ -36,6 +40,12 @@ public class Contact {
             this.criadoEm = LocalDateTime.now();
         }
     }
+
+    @Column(name = "favorito", nullable = false)
+    private boolean favorito = false;
+
+
+
 
 
     @Column(name = "editado_em")
@@ -102,6 +112,15 @@ public class Contact {
 
     public void setEditadoEm(LocalDateTime editadoEm) {
         this.editadoEm = editadoEm;
+    }
+
+
+    public boolean isFavorito(){
+        return favorito;
+    }
+
+    public void setFavorito(boolean favorito) {
+        this.favorito = favorito;
     }
 
 
