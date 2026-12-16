@@ -40,34 +40,6 @@ Projeto pessoal criado para praticar e demonstrar conceitos de desenvolvimento b
 
 ---
 
-## 🖼️ Telas do sistema
-
-> 📸 **Como adicionar seus prints:** salve as imagens na pasta `docs/images/` com **os mesmos nomes** abaixo (ou ajuste os caminhos). Os arquivos que acompanham este README são apenas marcadores — basta substituí-los.
-
-### Interface web
-
-| Lista de contatos | Busca e filtro de favoritos |
-|:---:|:---:|
-| ![Lista de contatos](docs/images/01-lista-contatos.png) | ![Busca e favoritos](docs/images/02-busca-favoritos.png) |
-| *Lista com total de contatos e estrela de favorito* | *Pesquisa por nome e filtro "somente favoritos"* |
-
-| Cadastro de contato | Validação de formulário |
-|:---:|:---:|
-| ![Cadastro](docs/images/03-cadastro.png) | ![Validação](docs/images/04-validacao.png) |
-| *Formulário de novo contato* | *Mensagens de erro (campo obrigatório / e-mail duplicado)* |
-
-| Edição de contato | Tela de relatórios |
-|:---:|:---:|
-| ![Edição](docs/images/05-edicao.png) | ![Relatórios](docs/images/06-relatorios.png) |
-| *Formulário preenchido para edição* | *Filtros por período, favoritos e formato* |
-
-### Relatórios gerados
-
-| Relatório em PDF | Relatório em CSV (Excel) |
-|:---:|:---:|
-| ![PDF](docs/images/07-relatorio-pdf.png) | ![CSV](docs/images/08-relatorio-csv.png) |
-| *Tabela de contatos exportada em PDF* | *Arquivo CSV aberto no Excel (acentos corretos)* |
-
 ### API e banco de dados
 
 | Documentação Swagger | Teste no Postman |
