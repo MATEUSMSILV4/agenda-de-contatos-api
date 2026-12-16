@@ -15,30 +15,12 @@ public interface ContactRepository extends JpaRepository<Contact, Long>, JpaSpec
 
 
 
-    // Buscar contatos pelo nome
-    Page<Contact> findByNameContainingIgnoreCase(
-            String name, Pageable pageable);
+    Page<Contact> findByNameContainingIgnoreCase(String name, Pageable pageable);
 
-    // Buscar contatos pelo email
-    Page<Contact> findByEmailContainingIgnoreCase(String email,Pageable pageable);
-
-    // Buscar contatos pelo telefone1
-    Page<Contact> findByPhone1Containing(String phone1,Pageable pageable );
-
-    // Buscar contatos pelo telefone2
-    Page<Contact> findByPhone2Containing(String phone2,Pageable pageable);
-
-    Page<Contact>findByFavoritoTrue(Pageable pageable );
-
-    List<Contact> findByFavoritoTrue();
-
-
-
-
-
+    Page<Contact> findByFavoritoTrue(Pageable pageable);
 
     boolean existsByEmailIgnoreCase(String email);
 
-
-    List<Contact> id(Long id);
+    // Para a atualização: ignora o próprio contato
+    boolean existsByEmailIgnoreCaseAndIdNot(String email, Long id);
 }

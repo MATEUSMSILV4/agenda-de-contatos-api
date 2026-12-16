@@ -19,17 +19,17 @@ public class Contact {
 
 
     @Column(name = "telefone1", nullable = false)
-    @NotBlank private String phone1;
+     private String phone1;
 
     @Column(name = "telefone2", nullable = true)
     private String phone2;
 
     @Column(nullable = true)
-    @Email private String email;
+     private String email;
 
 
     @Column(name = "nome")
-    @NotBlank private String name;
+     private String name;
 
     @Column(name = "criado_em", nullable = false, updatable = false)
     private LocalDateTime criadoEm;

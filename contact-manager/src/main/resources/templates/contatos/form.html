@@ -14,7 +14,7 @@
                     <p class="text-muted mb-4">Preencha os dados abaixo.</p>
 
                     <form th:action="${modoEdicao}
-                        ? @{/web/contatos/{id}/editar(id=${contato.id})}
+                        ? @{/web/contatos/{id}/editar(id=${contatoId})}
                         : @{/web/contatos/novo}"
                           th:object="${contato}" method="post">
 
