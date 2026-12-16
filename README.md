@@ -40,20 +40,6 @@ Projeto pessoal criado para praticar e demonstrar conceitos de desenvolvimento b
 
 ---
 
-### API e banco de dados
-
-| Documentação Swagger | Teste no Postman |
-|:---:|:---:|
-| ![Swagger](docs/images/09-swagger.png) | ![Postman](docs/images/10-postman.png) |
-| *Endpoints documentados (OpenAPI)* | *Exemplo de requisição `POST /contatos`* |
-
-| Tabela `contato` no PostgreSQL |
-|:---:|
-| ![Banco de dados](docs/images/11-banco-de-dados.png) |
-| *Estrutura e registros no pgAdmin/DBeaver* |
-
----
-
 ## ✅ Funcionalidades
 
 ### Contatos
