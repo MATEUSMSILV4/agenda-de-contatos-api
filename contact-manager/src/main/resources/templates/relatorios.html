@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Relatórios')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container main-container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="mb-4">
+                <h3 class="fw-bold">
+                    <i class="bi bi-file-earmark-bar-graph"></i> Relatórios
+                </h3>
+                <p class="text-muted">Gere relatórios dos seus contatos.</p>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <form th:action="@{/relatorios/contatos}" method="get" target="_blank">
+                        <div class="mb-3">
+                            <label class="form-label" for="dataInicio">Data inicial</label>
+                            <input id="dataInicio" type="date" name="dataInicio" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="dataFim">Data final</label>
+                            <input id="dataFim" type="date" name="dataFim" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="favoritados">Tipo de contatos</label>
+                            <select id="favoritados" name="favoritados" class="form-select">
+                                <option value="false">Todos os contatos</option>
+                                <option value="true">Somente favoritos</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label" for="formato">Formato do relatório</label>
+                            <select id="formato" name="formato" class="form-select" required>
+                                <option value="pdf">PDF</option>
+                                <option value="csv">CSV</option>
+                            </select>
+                        </div>
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i>
+                            O relatório será gerado utilizando os filtros selecionados.
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <a th:href="@{/web/contatos}" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Voltar
+                            </a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-download"></i> Gerar relatório
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
