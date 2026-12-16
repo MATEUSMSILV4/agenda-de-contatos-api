@@ -2,13 +2,18 @@ package br.com.agenda.contact_manager.service;
 
 import br.com.agenda.contact_manager.exception.ContactNotFoundException;
 import br.com.agenda.contact_manager.repository.ContactRepository;
+import org.springframework.data.domain.Page;
+
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import br.com.agenda.contact_manager.model.Contact;
 
 
+
 import java.time.LocalDateTime;
 import java.util.List;
+
 
 
 @Service
@@ -74,11 +79,11 @@ public class ContactService {
 
     // pesquisa contato por nome
     @Transactional
-    public List<Contact> searchByName(String name){
+    public Page<Contact> searchByName(String name, Pageable pageable){
         if (name == null || name.isBlank()){
-            return contactRepository.findAll();
+            return contactRepository.findAll(pageable);
         }
-        return  contactRepository.findByNameContainingIgnoreCase(name.trim());
+        return  contactRepository.findByNameContainingIgnoreCase(name.trim(), pageable);
     }
 
     // atualizar contato
@@ -121,9 +126,8 @@ public class ContactService {
     }
 
     @Transactional(readOnly = true)
-    public List<Contact>listarFavoritos(){
-        return contactRepository.findByFavoritoTrue();
+    public Page<Contact> listarFavoritos(Pageable pageable) {
+        return contactRepository.findByFavoritoTrue(pageable);
     }
-
 
 }

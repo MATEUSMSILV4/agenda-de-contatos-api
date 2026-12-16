@@ -2,6 +2,8 @@ package br.com.agenda.contact_manager.controller;
 import br.com.agenda.contact_manager.model.Contact;
 import br.com.agenda.contact_manager.service.ContactService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,6 +16,7 @@ import java.util.List;
 public class ContactController {
 
     private final ContactService contactService;
+
 
 
     public ContactController(ContactService contactService) {
@@ -43,8 +46,8 @@ public class ContactController {
     }
 
     @GetMapping("/buscar")
-    public ResponseEntity<List<Contact>> buscarPorNome(@RequestParam String name) {
-        List<Contact> contatos = contactService.searchByName(name);
+    public ResponseEntity<Page<Contact>> buscarPorNome(@RequestParam String name, Pageable pageable) {
+        Page<Contact> contatos = contactService.searchByName( name,pageable );
         return ResponseEntity.ok(contatos);
     }
 
@@ -83,8 +86,8 @@ public class ContactController {
 
 
     @GetMapping("/favoritos")
-    public List<Contact> listarFavoritos() {
-        return contactService.listarFavoritos();
+    public Page<Contact> listarFavoritos(Pageable pageable) {
+        return contactService.listarFavoritos(pageable);
     }
 
 }

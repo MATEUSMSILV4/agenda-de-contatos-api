@@ -4,6 +4,8 @@ import br.com.agenda.contact_manager.exception.ContactNotFoundException;
 import br.com.agenda.contact_manager.model.Contact;
 import br.com.agenda.contact_manager.service.ContactService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -28,22 +30,29 @@ public class ContactViewController {
 
     @GetMapping("/web/contatos")
     public String listar(
-            @RequestParam(defaultValue = "") String q,
+            @RequestParam(defaultValue = "") String q, Pageable pageable,
             @RequestParam(defaultValue = "false") boolean favoritos,
             Model model) {
 
-        List<Contact> contatos = contactService.searchByName(q);
-
+        Page<Contact> contatos;
         if (favoritos) {
-            contatos = contatos.stream()
-                    .filter(Contact::isFavorito)
-                    .toList();
+            contatos = contactService.listarFavoritos(pageable);
+        }
+        else{
+            contatos = contactService.searchByName(q, pageable);
         }
 
         model.addAttribute("contatos", contatos);
         model.addAttribute("q", q);
         model.addAttribute("favoritos", favoritos);
-        model.addAttribute("total", contatos.size());
+
+        model.addAttribute("total", contatos.getTotalElements());
+        model.addAttribute("paginaAtual", contatos.getNumber());
+        model.addAttribute("totalPaginas", contatos.getTotalPages());
+        model.addAttribute("temAnterior", contatos.hasPrevious());
+        model.addAttribute("temProxima", contatos.hasNext());
+        model.addAttribute("tamanhoPagina", contatos.getSize());
+
 
         return "contatos/lista";
     }

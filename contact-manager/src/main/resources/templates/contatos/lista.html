@@ -1,63 +1,99 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
 <head th:replace="~{fragments/layout :: head('Meus Contatos')}"></head>
+
 <body>
+
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
 <div class="container main-container">
+
+    <!-- Mensagens -->
     <div th:if="${sucesso}" class="alert alert-success">
         <i class="bi bi-check-circle"></i>
         <span th:text="${sucesso}"></span>
     </div>
+
     <div th:if="${erro}" class="alert alert-danger">
         <i class="bi bi-exclamation-circle"></i>
         <span th:text="${erro}"></span>
     </div>
 
+    <!-- Cabeçalho -->
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
             <h3 class="fw-bold mb-1">Meus Contatos</h3>
             <p class="text-muted mb-0">Gerencie seus contatos pessoais.</p>
         </div>
+
         <a th:href="@{/web/contatos/novo}" class="btn btn-primary">
             <i class="bi bi-plus-lg"></i> Novo contato
         </a>
     </div>
 
+    <!-- Pesquisa e filtros -->
     <div class="card shadow-sm mb-4">
         <div class="card-body">
+
             <form th:action="@{/web/contatos}" method="get">
+
                 <div class="row g-3 align-items-end">
+
                     <div class="col-md-7">
-                        <label class="form-label" for="q">Pesquisar por nome</label>
-                        <input id="q" type="text" name="q" class="form-control"
-                               placeholder="Digite o nome do contato..." th:value="${q}">
+                        <label class="form-label" for="q">
+                            Pesquisar por nome
+                        </label>
+
+                        <input id="q"
+                               type="text"
+                               name="q"
+                               class="form-control"
+                               placeholder="Digite o nome do contato..."
+                               th:value="${q}">
                     </div>
+
                     <div class="col-md-3">
                         <div class="form-check mb-2">
-                            <input class="form-check-input" type="checkbox"
-                                   name="favoritos" value="true" id="favoritos"
+
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   name="favoritos"
+                                   value="true"
+                                   id="favoritos"
                                    th:checked="${favoritos}">
+
                             <label class="form-check-label" for="favoritos">
                                 <i class="bi bi-star-fill text-warning"></i>
                                 Somente favoritos
                             </label>
+
                         </div>
                     </div>
+
                     <div class="col-md-2">
                         <button type="submit" class="btn btn-primary w-100">
                             <i class="bi bi-search"></i> Buscar
                         </button>
                     </div>
+
                 </div>
+
             </form>
+
         </div>
     </div>
 
+    <!-- Tabela de contatos -->
     <div class="card shadow-sm">
+
         <div class="card-body">
+
             <div class="table-responsive">
+
                 <table class="table table-hover align-middle">
+
                     <thead class="table-light">
                     <tr>
                         <th>Favorito</th>
@@ -69,65 +105,194 @@
                         <th class="text-center">Ações</th>
                     </tr>
                     </thead>
+
                     <tbody>
+
                     <tr th:each="contato : ${contatos}">
+
+                        <!-- Favorito -->
                         <td>
                             <form th:action="@{/web/contatos/{id}/favorito(id=${contato.id})}"
                                   method="post">
-                                <input type="hidden" name="favorito"
+
+                                <input type="hidden"
+                                       name="favorito"
                                        th:value="${!contato.favorito}">
-                                <button type="submit" class="btn btn-sm btn-link p-0"
+
+                                <button type="submit"
+                                        class="btn btn-sm btn-link p-0"
                                         th:attr="aria-label=${contato.favorito ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}">
+
                                     <i th:class="${contato.favorito}
                                         ? 'bi bi-star-fill text-warning fs-5'
-                                        : 'bi bi-star text-secondary fs-5'"></i>
+                                        : 'bi bi-star text-secondary fs-5'">
+                                    </i>
+
                                 </button>
+
                             </form>
                         </td>
+
+                        <!-- Nome -->
                         <td class="fw-semibold" th:text="${contato.name}"></td>
+
+                        <!-- Telefone 1 -->
                         <td th:text="${contato.phone1}"></td>
+
+                        <!-- Telefone 2 -->
                         <td th:text="${contato.phone2 != null and !contato.phone2.isEmpty()
                             ? contato.phone2 : '-'}"></td>
+
+                        <!-- E-mail -->
                         <td th:text="${contato.email != null and !contato.email.isEmpty()
                             ? contato.email : '-'}"></td>
+
+                        <!-- Data de criação -->
                         <td th:text="${contato.criadoEm != null
                             ? T(java.time.format.DateTimeFormatter).ofPattern('dd/MM/yyyy HH:mm').format(contato.criadoEm)
                             : '-'}"></td>
+
+                        <!-- Ações -->
                         <td class="text-center">
+
                             <div class="d-flex justify-content-center gap-2">
+
                                 <a th:href="@{/web/contatos/{id}/editar(id=${contato.id})}"
-                                   class="btn btn-sm btn-outline-primary" title="Editar">
+                                   class="btn btn-sm btn-outline-primary"
+                                   title="Editar">
+
                                     <i class="bi bi-pencil"></i>
+
                                 </a>
+
                                 <form th:action="@{/web/contatos/{id}/excluir(id=${contato.id})}"
                                       method="post"
                                       onsubmit="return confirm('Deseja realmente excluir este contato?');">
-                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-outline-danger"
                                             title="Excluir">
+
                                         <i class="bi bi-trash"></i>
+
                                     </button>
+
                                 </form>
+
                             </div>
+
                         </td>
+
                     </tr>
+
+                    <!-- Nenhum contato encontrado -->
                     <tr th:if="${#lists.isEmpty(contatos)}">
+
                         <td colspan="7" class="text-center text-muted py-5">
+
                             <i class="bi bi-person-x fs-1"></i>
-                            <p class="mt-2 mb-0">Nenhum contato encontrado.</p>
+
+                            <p class="mt-2 mb-0">
+                                Nenhum contato encontrado.
+                            </p>
+
                         </td>
+
                     </tr>
+
                     </tbody>
+
+                    <!-- Total -->
                     <tfoot class="table-light">
+
                     <tr>
                         <td colspan="7">
-                            <strong>Total de contatos: <span th:text="${total}">0</span></strong>
+
+                            <strong>
+                                Total de contatos:
+                                <span th:text="${total}">0</span>
+                            </strong>
+
                         </td>
                     </tr>
+
                     </tfoot>
+
                 </table>
+
             </div>
+
+            <!-- Paginação -->
+            <div th:if="${totalPaginas > 0}"
+                 class="d-flex justify-content-between align-items-center mt-4">
+
+                <!-- Anterior -->
+                <a th:if="${temAnterior}"
+                   th:href="@{/web/contatos(
+                       page=${paginaAtual - 1},
+                       size=${tamanhoPagina},
+                       q=${q},
+                       favoritos=${favoritos}
+                   )}"
+                   class="btn btn-outline-primary">
+
+                    <i class="bi bi-chevron-left"></i>
+                    Anterior
+
+                </a>
+
+                <button th:unless="${temAnterior}"
+                        class="btn btn-outline-secondary"
+                        disabled>
+
+                    <i class="bi bi-chevron-left"></i>
+                    Anterior
+
+                </button>
+
+                <!-- Página atual -->
+                <span class="text-muted">
+
+                    Página
+                    <strong th:text="${paginaAtual + 1}">1</strong>
+
+                    de
+
+                    <strong th:text="${totalPaginas}">1</strong>
+
+                </span>
+
+                <!-- Próxima -->
+                <a th:if="${temProxima}"
+                   th:href="@{/web/contatos(
+                       page=${paginaAtual + 1},
+                       size=${tamanhoPagina},
+                       q=${q},
+                       favoritos=${favoritos}
+                   )}"
+                   class="btn btn-outline-primary">
+
+                    Próxima
+                    <i class="bi bi-chevron-right"></i>
+
+                </a>
+
+                <button th:unless="${temProxima}"
+                        class="btn btn-outline-secondary"
+                        disabled>
+
+                    Próxima
+                    <i class="bi bi-chevron-right"></i>
+
+                </button>
+
+            </div>
+
         </div>
+
     </div>
+
 </div>
+
 </body>
 </html>
