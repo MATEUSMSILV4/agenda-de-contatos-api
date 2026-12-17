@@ -1,16 +1,14 @@
 package br.com.agenda.contact_manager.controller;
 import br.com.agenda.contact_manager.DTO.ContactRequest;
 import br.com.agenda.contact_manager.DTO.ContactResponse;
-import br.com.agenda.contact_manager.model.Contact;
 import br.com.agenda.contact_manager.service.ContactService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.net.URI;
-import br.com.agenda.contact_manager.DTO.ContactResponse;
+
 
 import java.util.List;
 

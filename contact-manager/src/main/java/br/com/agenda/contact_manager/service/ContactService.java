@@ -36,7 +36,7 @@ public class ContactService {
             throw new DuplicateEmailException();
         }
 
-        Contact contact = new Contact();   // id, favorito e criadoEm ficam por conta do sistema
+        Contact contact = new Contact();
         preencher(contact, request, email);
         return ContactResponse.from(contactRepository.save(contact));
     }

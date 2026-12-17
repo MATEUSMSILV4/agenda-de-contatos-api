@@ -1,10 +1,7 @@
 package br.com.agenda.contact_manager.controller;
 
 import br.com.agenda.contact_manager.DTO.RelatorioFiltro;
-import br.com.agenda.contact_manager.model.Contact;
 import br.com.agenda.contact_manager.service.RelatorioService;
-import br.com.agenda.contact_manager.specification.RelatorioSpecification;
-import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
